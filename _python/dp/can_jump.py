@@ -20,7 +20,33 @@ class Solution:
             i += 1
         return False
 
-    def jump(self, nums: list[int]) -> bool:
+    def min_jump(self, nums: list[int]) -> int:
+        # O(n) time bfs based approach based on progressively expanding the reachable layers
+        end = len(nums) - 1
+        if end == 0:
+            return 0
+        
+
+        prev_reach = 0
+        current_reach = nums[0]
+        jumps = 1
+
+        while current_reach < end:
+            next_reach = 0
+            for j in range(prev_reach + 1, current_reach + 1):
+                next_reach = max(j + nums[j], next_reach)
+            
+            if (current_reach == next_reach):
+                return - 1
+            prev_reach = current_reach
+            current_reach = next_reach
+            jumps += 1
+
+        return jumps
+
+
+
+    def min_jump_dp(self, nums: list[int]) -> int:
         # dp(i) min hops to get from i to end
         # dp(i) = min over dp(i+j) for jumpable "j"s + 1
         N = len(nums)
@@ -39,9 +65,9 @@ class Solution:
 
 
 s = Solution()
-print(s.jump([1, 2, 0, 1, 0]))
-print(s.jump([1, 2, 0, 4, 0]))
-print(s.jump([1, 2, 1, 0, 0]))
+print(s.min_jump([1, 2, 0, 1, 0]))
+print(s.min_jump([1, 2, 0, 4, 0]))
+print(s.min_jump([1, 2, 1, 0, 0]))
 
 
 # Key insight:
